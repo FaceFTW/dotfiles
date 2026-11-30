@@ -102,7 +102,7 @@
     home.pointerCursor.name = "rose-pine-hyprcursor";
 
     xdg.terminal-exec.enable = true;
-    xdg.terminal-exec.settings.default = [ "alacritty.desktop" ];
+    xdg.terminal-exec.settings.default = [ "ghostty.desktop" ];
   };
 
   ############################################
@@ -113,8 +113,10 @@
     fastfetch.enable = true;
     flameshot.enable = true;
     fraudshell.enable = true;
+    ghostty.enable = true;
     git.enable = true;
     git.installFullGit = true;
+    hyprfm.enable = true;
     ly.enable = true;
     networking.enable = true;
     monitoring.enable = true;
@@ -143,12 +145,12 @@
       in
       [
         [
-          "XXX_ALACRITTY_XXX"
-          "${pkgs.alacritty}/bin/alacritty"
+          "XXX_TERMINAL_XXX"
+          "${pkgs.ghostty}/bin/ghostty"
         ]
         [
-          "XXX_THUNAR_XXX"
-          "${pkgs.thunar}/bin/thunar"
+          "XXX_FILEMANAGER_XXX"
+          "${pkgs.hyprfm}/bin/hyprfm"
         ]
         [
           "XXX_VICINAE_XXX"
@@ -237,15 +239,8 @@
 
   services.flatpak.enable = true;
 
-  programs.thunar.enable = true;
-  programs.thunar.plugins = [
-    pkgs.thunar-volman
-    pkgs.thunar-archive-plugin
-  ];
-
   environment.systemPackages = [
     pkgs.sbctl
-    pkgs.alacritty
     pkgs.firefox
     pkgs.xdg-utils
     pkgs.gimp
@@ -255,11 +250,6 @@
     pkgs.freecad
     pkgs.keepassxc
     pkgs.rustdesk-flutter
-
-    # For Tumbler
-    pkgs.ffmpegthumbnailer
-    pkgs.icoextract
-    pkgs.webp-pixbuf-loader
   ];
 
   system.stateVersion = "25.05"; # Don't change this

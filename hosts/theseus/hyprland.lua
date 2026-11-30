@@ -15,8 +15,8 @@ hl.monitor({
 ---- GENERAL ALIASES ----
 -------------------------
 --- These are replaced when processed in the nix store
-local terminal = "XXX_ALACRITTY_XXX";
-local fileManager = "XXX_THUNAR_XXX";
+local terminal = "XXX_TERMINAL_XXX";
+local fileManager = "XXX_FILEMANAGER_XXX";
 local menu = "XXX_VICINAE_XXX";
 local clipboard_hist = "XXX_CLIPBOARD_HIST_XXX";
 local browser = "XXX_FIREFOX_XXX";

@@ -15,7 +15,9 @@ in
     ./fastfetch.nix
     ./flameshot.nix
     ./fraudshell.nix
+    ./ghostty.nix
     ./git.nix
+    ./hyprfm.nix
     ./hypridle.nix
     ./hyprland.nix
     ./hyprlock.nix

@@ -51,6 +51,9 @@
 
     bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
     bootvine.inputs.nixpkgs.follows = "nixpkgs";
+
+    hyprfm.url = "github:soyeb-jim285/hyprfm";
+    hyprfm.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -80,6 +83,7 @@
           nixpkgs.overlays = [
             inputs.fenix.overlays.default
             inputs.vicinae.overlays.default
+            inputs.hyprfm.overlays.default
             inputs.hyprnix.overlays.default
             inputs.hyprland-plugins.overlays.default
             inputs.quickshell.overlays.default
