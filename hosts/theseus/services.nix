@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   ...
 }:
 {
@@ -74,8 +73,6 @@
   services.blueman.enable = true;
 
   # GNOME-Related things that are use somewhere
-  services.gvfs.enable = true;
-  services.gvfs.package = lib.mkForce pkgs.gnome.gvfs;
   services.tumbler.enable = true;
   programs.dconf.enable = true;
 

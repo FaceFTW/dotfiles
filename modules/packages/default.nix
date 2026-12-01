@@ -26,6 +26,7 @@ in
     ./nodejs.nix
     ./nix-tools.nix
     ./rust.nix
+    ./rustdesk.nix
     ./secrets.nix
     ./ssh-client.nix
     ./starship.nix

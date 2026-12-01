@@ -13,7 +13,7 @@
     environment.systemPackages = [
       pkgs.hyprfm
 
-      pkgs.gvfs
+      # pkgs.gvfs
       pkgs.ffmpeg
       pkgs.exiftool
       # pkgs.gvfs-afc
@@ -21,5 +21,9 @@
       # pkgs.gvfs-mtp
       pkgs.usbmuxd
     ];
+
+
+    services.gvfs.enable = true;
+    services.gvfs.package = lib.mkForce pkgs.gnome.gvfs;
   };
 }

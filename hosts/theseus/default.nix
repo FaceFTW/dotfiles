@@ -124,6 +124,8 @@
     nodejs.node = true;
     nodejs.biome = true;
     rust = "nightly";
+    rustdesk-client.enable = true;
+    rustdesk-client.quick-connect.manifold.rustdesk-id = "1672409688"; # this id is with a self-hosted relay ;)
     secrets.enable = true;
     ssh-client.enable = true;
     starship.enable = true;
