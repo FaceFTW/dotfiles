@@ -43,7 +43,8 @@ in
       description = ''
         Which XDG-Compatible File Picker application to use.
       '';
-      type = with lib.types; package;
+      type = with lib.types; nullOr package;
+      default = null;
     };
 
     plugins = lib.mkOption {
@@ -59,7 +60,9 @@ in
     programs.hyprland.package = pkgs.hyprland;
     programs.hyprland.portalPackage = pkgs.xdg-desktop-portal-hyprland;
 
-    xdg.portal.extraPortals = [ hyprlandConfig.filePicker ];
+    xdg.portal.extraPortals = (
+      if hyprlandConfig.filePicker != null then [ hyprlandConfig.filePicker ] else [ ]
+    );
 
     systemd.user.services.hyprpolkitagent = {
       serviceConfig.ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";

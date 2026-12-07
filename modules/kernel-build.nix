@@ -35,12 +35,12 @@ in
 
   config =
     let
-      finalVersion = if kernelConf.rpi-kernel then "7.3.3" else kernelConf.version;
+      finalVersion = if kernelConf.rpi-kernel then "7.3.7" else kernelConf.version;
       finalSrc =
         if kernelConf.rpi-kernel then
           fetchGit {
             url = "https://github.com/raspberrypi/linux";
-            rev = "f2b04c0857b73f4014513f0a89cb392fca0b2305";
+            rev = "ca2a655ab584baa5b7b284ed3b1e0db0a56dc37a";
           }
         else
           kernelConf.src;

@@ -31,6 +31,9 @@
     # Hyprland Ecosystem
     hyprnix.url = "github:hyprwm/hyprnix";
     hyprnix.inputs.nixpkgs.follows = "nixpkgs";
+    hyprnix.inputs.hyprtoolkit.url = "github:hyprwm/hyprtoolkit/v0.8.0";
+    hyprnix.inputs.hyprlock.url = "github:hyprwm/hyprlock/74353e67c3ad3bce38143a868a18208ccca89a8e";
+    hyprnix.inputs.xdph.url = "github:hyprwm/xdg-desktop-portal-hyprland/4a29b0e06e7700e61c9c30edbc7e5b143b7b7900";
     hyprland-plugins.url = "github:hyprwm/hyprland-plugins";
     hyprland-plugins.inputs.hyprland.follows = "hyprnix/hyprland";
     hyprland-plugins.inputs.nixpkgs.follows = "hyprnix/nixpkgs";

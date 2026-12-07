@@ -138,7 +138,7 @@
 
     # Hypr Ecosystem
     hyprland.enable = true;
-    hyprland.filePicker = pkgs.xdg-desktop-portal-gtk;
+    # hyprland.filePicker = pkgs.xdg-desktop-portal-gtk;
     hyprland.configPath = ./hyprland.lua;
     hyprland.configSubstitutions =
       let
