@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import qs
 import qs.components
@@ -68,40 +69,82 @@ StyledWidget {
             label: "Wi-Fi Networks"
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
-            Text {}
-        }
-
         Repeater {
             model: Network.friendlyWifiNetworks
 
-            delegate: MouseArea {
-                id: clickPopupRow
+            delegate: ColumnLayout {
+                id: networkEntry
                 required property var modelData
+                property bool expanded: false
                 Layout.fillWidth: true
-                implicitHeight: access_point_row.implicitHeight + 8
-                enabled: Network.wifiEnabled && !modelData.active
-                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                onClicked: Network.connectToWifiNetwork(modelData)
+                spacing: 4
 
-                RowLayout {
-                    id: access_point_row
-                    Layout.fillWidth: true
-                    spacing: 8
+                StyledButton {
+                    onClicked: networkEntry.expanded = !networkEntry.expanded
+                    rootContentItem: RowLayout {
+                        spacing: 8
 
+                        Glyph {
+                            text: {
+                                const strength = networkEntry.modelData.strength ?? 0;
+                                if (strength > 75)
+                                    return "wifi";
+                                if (strength > 50)
+                                    return "wifi-high";
+                                if (strength > 25)
+                                    return "wifi-low";
+                                return "wifi-zero";
+                            }
+                            color: "#FFFFFF"
+                        }
 
-                    Glyph {
-                        visible: clickPopupRow.modelData.active
-                        text: "check"
+                        Text {
+                            text: networkEntry.modelData.ssid
+                            font.family: "VCR OSD MONO"
+                            font.pixelSize: Sizes.font.normal
+                            color: "#FFFFFF"
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                        }
+
+                        Glyph {
+                            visible: networkEntry.modelData.active
+                            text: "check"
+                            color: "#FFFFFF"
+                        }
                     }
+                }
 
-                    Text {
-                    	id: access_point_name
-                        text: clickPopupRow.modelData.ssid
-                        font.pixelSize: 16
+                Rectangle {
+                    visible: networkEntry.expanded
+                    Layout.fillWidth: true
+                    implicitHeight: placeholderContent.implicitHeight + 16
+                    color: "#000000"
+                    border.color: "#FFFFFF"
+                    border.width: 1
 
+                    ColumnLayout {
+                        id: placeholderContent
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        spacing: 6
+
+                        Text {
+                            text: "Network details"
+                            font.family: "VCR OSD MONO"
+                            font.pixelSize: 14
+                            color: "#FFFFFF"
+                        }
+
+                        Repeater {
+                            model: 2
+
+                            delegate: Rectangle {
+                                Layout.fillWidth: true
+                                implicitHeight: 8
+                                color: "#555555"
+                            }
+                        }
                     }
                 }
             }
