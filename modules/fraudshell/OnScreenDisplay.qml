@@ -140,6 +140,7 @@ Scope {
                                         spacing: 8
 
                                         Glyph {
+                                            Layout.alignment: Qt.AlignVCenter
                                             text: "triangle-alert"
                                             iconSize: Sizes.font.hugeass
                                             color: "#ffffff"

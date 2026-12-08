@@ -85,6 +85,7 @@ StyledWidget {
                         spacing: 8
 
                         Glyph {
+                            Layout.alignment: Qt.AlignVCenter
                             text: {
                                 const strength = networkEntry.modelData.strength ?? 0;
                                 if (strength > 75)
@@ -108,6 +109,7 @@ StyledWidget {
                         }
 
                         Glyph {
+                            Layout.alignment: Qt.AlignVCenter
                             visible: networkEntry.modelData.active
                             text: "check"
                             color: "#FFFFFF"

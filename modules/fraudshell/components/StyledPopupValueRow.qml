@@ -12,12 +12,14 @@ RowLayout {
     spacing: 4
 
     Glyph {
+        Layout.alignment: Qt.AlignVCenter
         visible: root.icon !== ""
         text: root.icon
         color: "#FFFFFF"
         iconSize: Sizes.font.large
     }
     Text {
+        Layout.alignment: Qt.AlignVCenter
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         text: root.label
@@ -27,6 +29,7 @@ RowLayout {
         elide: Text.ElideRight
     }
     Text {
+        Layout.alignment: Qt.AlignVCenter
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         // Layout.maximumWidth: root.width * 0.45

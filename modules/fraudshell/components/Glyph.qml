@@ -9,8 +9,6 @@ Text {
     property real truncatedFill: fill.toFixed(1) // Reduce memory consumption spikes from constant font remapping
     renderType: Text.NativeRendering
 
-    anchors.verticalCenter: parent.verticalCenter
-
     font {
         hintingPreference: Font.PreferNoHinting
         family: "Lucide"

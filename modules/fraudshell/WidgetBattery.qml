@@ -35,6 +35,7 @@ StyledWidget {
             }
 
             Glyph {
+                anchors.verticalCenter: parent.verticalCenter
                 text: {
                     if (root.percentage >= 0.70)
                         return "battery-full";
@@ -49,6 +50,7 @@ StyledWidget {
             }
 
             Glyph {
+                anchors.verticalCenter: parent.verticalCenter
                 visible: root.chargeState === UPowerDeviceState.Charging || root.chargeState === UPowerDeviceState.PendingCharge || root.chargeState === UPowerDeviceState.FullyCharged
                 text: {
                     if (root.chargeState === UPowerDeviceState.Charging) {
