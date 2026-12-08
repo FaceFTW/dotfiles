@@ -12,20 +12,14 @@ Row {
     Glyph {
         anchors.verticalCenter: parent.verticalCenter
         fill: 0
-        font.weight: Font.DemiBold
         text: root.icon
         iconSize: Sizes.font.larger
-        color: "#FFFFFF"
     }
 
-    Text {
-        anchors.verticalCenter: parent.verticalCenter
+    StyledText {
         text: root.label
-        font {
-            weight: Font.Bold
-            pixelSize: Sizes.font.huge
-            family: "VCR OSD Mono"
-        }
-        color: "#FFFFFF"
+        font.weight: Font.Bold
+        font.pixelSize: Sizes.font.huge
+        anchors.verticalCenter: parent.verticalCenter
     }
 }

@@ -25,11 +25,8 @@ StyledWidget {
 
     barContent: Glyph {
         id: widgetRoot
-        fill: 1
-        font.weight: Font.DemiBold
         text: root.volumeIcon()
         iconSize: Sizes.widgetGlyphSize
-        color: "#FFFFFF"
     }
 
     onClicked: Audio.toggleMute()

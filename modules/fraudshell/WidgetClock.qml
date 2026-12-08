@@ -6,11 +6,9 @@ import qs.services
 
 StyledWidget {
     barContent: Item {
-        Text {
+        StyledText {
             anchors.centerIn: parent
             text: Time.time
-            color: "#FFFFFF"
-            font.family: "VCR OSD Mono"
             font.pixelSize: Sizes.font.larger
         }
     }

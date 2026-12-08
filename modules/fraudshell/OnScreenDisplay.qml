@@ -143,10 +143,8 @@ Scope {
                                             Layout.alignment: Qt.AlignVCenter
                                             text: "triangle-alert"
                                             iconSize: Sizes.font.hugeass
-                                            color: "#ffffff"
                                         }
-                                        Text {
-                                            color: "#ffffff"
+                                        StyledText {
                                             wrapMode: Text.Wrap
                                             text: root.protectionMessage
                                         }
@@ -183,7 +181,6 @@ Scope {
                 Layout.alignment: Qt.AlignVCenter
                 text: indicator.icon
                 iconSize: 28
-                color: "#ffffff"
             }
 
             ColumnLayout {
@@ -193,14 +190,12 @@ Scope {
                 RowLayout {
                     Layout.fillWidth: true
 
-                    Text {
+                    StyledText {
                         Layout.fillWidth: true
-                        color: "#ffffff"
                         font.pixelSize: Sizes.font.small
                         text: indicator.name
                     }
-                    Text {
-                        color: "#ffffff"
+                    StyledText {
                         font.pixelSize: Sizes.font.small
                         text: `${Math.round(indicator.value * 100)}%`
                     }

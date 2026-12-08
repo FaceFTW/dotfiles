@@ -105,18 +105,18 @@ Scope {
                                             Layout.fillWidth: true
                                             spacing: 2
 
-                                            Text {
+                                            StyledText {
                                                 Layout.fillWidth: true
                                                 text: card.notification.appName || "Notification"
                                                 color: "#c5b8ba"
                                                 font.pixelSize: Sizes.font.smaller
                                                 elide: Text.ElideRight
                                             }
-                                            Text {
+
+                                            StyledText {
                                                 Layout.fillWidth: true
                                                 text: card.notification.summary
-                                                color: "#e6d9db"
-                                                font.bold: true
+                                                font.weight: Font.Bold
                                                 wrapMode: Text.Wrap
                                             }
                                         }
@@ -130,6 +130,7 @@ Scope {
                                             implicitHeight: 16
                                             implicitWidth: 16
                                             Layout.alignment: Qt.AlignRight
+
                                             Glyph {
                                                 text: "x"
                                                 color: "#FFFFFF"
@@ -140,7 +141,7 @@ Scope {
                                         }
                                     }
 
-                                    Text {
+                                    StyledText {
                                         width: Math.min(parent.width, 300)
                                         visible: card.notification.body !== ""
                                         text: card.notification.body

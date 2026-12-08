@@ -15,29 +15,21 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         visible: root.icon !== ""
         text: root.icon
-        color: "#FFFFFF"
         iconSize: Sizes.font.large
     }
-    Text {
+    StyledText {
         Layout.alignment: Qt.AlignVCenter
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         text: root.label
-        font.family: "VCR OSD Mono"
-        font.pixelSize: Sizes.font.large
-        color: "#FFFFFF"
         elide: Text.ElideRight
     }
-    Text {
+    StyledText {
         Layout.alignment: Qt.AlignVCenter
         Layout.fillWidth: true
         Layout.minimumWidth: 0
-        // Layout.maximumWidth: root.width * 0.45
-        font.family: "VCR OSD Mono"
-        font.pixelSize: Sizes.font.large
         horizontalAlignment: Text.AlignRight
         visible: root.value !== ""
-        color: "#FFFFFF"
         elide: Text.ElideLeft
         text: root.value
     }

@@ -15,10 +15,8 @@ StyledWidget {
     barContent: Glyph {
         id: widgetRoot
         anchors.verticalCenter: parent.verticalCenter
-        fill: 1
-        font.weight: Font.DemiBold
         text: {
-            switch (currentProfile.toString()) {
+            switch (root.currentProfile.toString()) {
             case "0":
                 return "leaf";
             case "1":
@@ -28,7 +26,6 @@ StyledWidget {
             }
         }
         iconSize: Sizes.widgetGlyphSize
-        color: "#FFFFFF"
     }
 
     hoverContent: ColumnLayout {
@@ -46,7 +43,7 @@ StyledWidget {
             icon: ""
             label: "Profile: "
             value: {
-                switch (currentProfile.toString()) {
+                switch (root.currentProfile.toString()) {
                 case "0":
                     return "Power Saver";
                 case "1":
@@ -58,5 +55,5 @@ StyledWidget {
         }
     }
 
-    onClicked: currentProfile = (currentProfile + 1) % 3
+    onClicked: root.currentProfile = (root.currentProfile + 1) % 3
 }

@@ -21,4 +21,6 @@ Text {
             "opsz": iconSize
         }
     }
+
+    color: "#FFFFFF"
 }

@@ -26,12 +26,10 @@ StyledWidget {
         Row {
             spacing: 4
 
-            Text {
+            StyledText {
                 anchors.verticalCenter: parent.verticalCenter
-                color: "#FFFFFF"
                 text: root.percentage.toFixed(0) + "%"
                 font.pixelSize: Sizes.batteryPercentTextSize
-                font.family: "VCR OSD Mono"
             }
 
             Glyph {

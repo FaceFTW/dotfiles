@@ -53,16 +53,13 @@ StyledWidget {
     barContent: Glyph {
         id: widgetRoot
         anchors.verticalCenter: parent.verticalCenter
-        fill: 1
-        font.weight: Font.DemiBold
         text: root.networkIcon()
         iconSize: Sizes.widgetGlyphSize
-        color: "#FFFFFF"
     }
 
     clickContent: ColumnLayout {
         spacing: 6
-        implicitWidth: 280
+        implicitWidth: 540
 
         StyledPopupHeaderRow {
             icon: "network"
@@ -96,14 +93,11 @@ StyledWidget {
                                     return "wifi-low";
                                 return "wifi-zero";
                             }
-                            color: "#FFFFFF"
                         }
 
-                        Text {
+                        StyledText {
                             text: networkEntry.modelData.ssid
-                            font.family: "VCR OSD MONO"
                             font.pixelSize: Sizes.font.normal
-                            color: "#FFFFFF"
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
@@ -112,11 +106,11 @@ StyledWidget {
                             Layout.alignment: Qt.AlignVCenter
                             visible: networkEntry.modelData.active
                             text: "check"
-                            color: "#FFFFFF"
                         }
                     }
                 }
 
+                // On-click content - What do we show
                 Rectangle {
                     visible: networkEntry.expanded
                     Layout.fillWidth: true
@@ -131,20 +125,21 @@ StyledWidget {
                         anchors.margins: 8
                         spacing: 6
 
-                        Text {
-                            text: "Network details"
-                            font.family: "VCR OSD MONO"
-                            font.pixelSize: 14
-                            color: "#FFFFFF"
+                        StyledText {
+                            text: "Options"
+                            font.pixelSize: Sizes.font.normal
                         }
 
-                        Repeater {
-                            model: 2
+                        StyledButton {
+                            rootContentItem: RowLayout {
+                                Glyph {
+                                    iconSize: 24
+                                    text: "plug"
+                                }
 
-                            delegate: Rectangle {
-                                Layout.fillWidth: true
-                                implicitHeight: 8
-                                color: "#555555"
+                                Text {
+
+                                }
                             }
                         }
                     }
@@ -152,11 +147,9 @@ StyledWidget {
             }
         }
 
-        Text {
+        StyledText {
             visible: Network.friendlyWifiNetworks.length === 0
             text: Network.wifiEnabled ? "No networks found" : "Enable Wi-Fi to scan"
-            color: "#FFFFFF"
-            font.family: "VCR OSD Mono"
             font.pixelSize: Sizes.font.large
         }
     }

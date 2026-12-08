@@ -21,19 +21,14 @@ StyledWidget {
                     spacing: 4
                     Glyph {
                         anchors.verticalCenter: parent.verticalCenter
-                        fill: 1
-                        font.weight: Font.DemiBold
                         text: "cpu"
                         iconSize: Sizes.widgetGlyphSize
-                        color: "#FFFFFF"
                     }
 
-                    Text {
+                    StyledText {
                         anchors.verticalCenter: parent.verticalCenter
-                        color: "#FFFFFF"
                         text: (Performance.cpuUsage * 100).toFixed(0).toString() + "%"
                         font.pixelSize: Sizes.font.larger
-                        font.family: "VCR OSD Mono"
                     }
                 }
             }
@@ -44,19 +39,14 @@ StyledWidget {
                     spacing: 4
                     Glyph {
                         anchors.verticalCenter: parent.verticalCenter
-                        fill: 1
-                        font.weight: Font.DemiBold
                         text: "memory-stick"
                         iconSize: Sizes.widgetGlyphSize
-                        color: "#FFFFFF"
                     }
 
-                    Text {
+                    StyledText {
                         anchors.verticalCenter: parent.verticalCenter
-                        color: "#FFFFFF"
                         text: (Performance.memoryUsedPercentage * 100).toFixed(0).toString() + "%"
                         font.pixelSize: Sizes.font.larger
-                        font.family: "VCR OSD Mono"
                     }
                 }
             }

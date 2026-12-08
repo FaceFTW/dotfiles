@@ -54,8 +54,6 @@ StyledWidget {
     barContent: Glyph {
         id: widgetRoot
         anchors.verticalCenter: parent.verticalCenter
-        fill: 1
-        font.weight: Font.DemiBold
         text: {
             if (!root.bluetoothEnabled)
                 return "bluetooth-off";
@@ -64,7 +62,6 @@ StyledWidget {
             return "bluetooth-connected";
         }
         iconSize: Sizes.widgetGlyphSize
-        color: "#FFFFFF"
     }
 
     hoverContent: ColumnLayout {
