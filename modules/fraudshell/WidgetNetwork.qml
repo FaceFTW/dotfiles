@@ -10,28 +10,22 @@ import qs.services
 StyledWidget {
     id: root
 
-    property string networkName: Network.networkName
-    property int networkStrength: Network.networkStrength
-    property string wifiStatus: Network.wifiStatus
-    property bool wifiEnabled: Network.wifiEnabled
-    property bool ethernet: Network.ethernet
-
     function networkIcon() {
-        if (ethernet)
+        if (Network.ethernet)
             return "ethernet-port";
-        if (!wifiEnabled)
+        if (!Network.wifiEnabled)
             return "wifi-off";
-        if (wifiStatus === "disconnected")
+        if (Network.wifiStatus === "disconnected")
             return "wifi-off";
-        if (wifiStatus === "connecting")
+        if (Network.wifiStatus === "connecting")
             return "wifi-sync";
-        if (wifiStatus === "connected" && Network.active) {
-            const strength = Network.active.strength ?? 0;
-            if (strength > 75)
+        if (Network.wifiStatus === "connected" && Network.active) {
+            const strength = Network.active.signalStrength ?? 0;
+            if (strength > 0.75)
                 return "wifi";
-            if (strength > 50)
+            if (strength > 0.50)
                 return "wifi-high";
-            if (strength > 25)
+            if (strength > 0.25)
                 return "wifi-low";
             return "wifi-zero";
         }
@@ -39,13 +33,13 @@ StyledWidget {
     }
 
     function formatStrengthLabel(strength) {
-        if (strength >= 80)
+        if (strength >= 0.80)
             return "Excellent";
-        if (strength >= 60)
+        if (strength >= 0.60)
             return "Good";
-        if (strength >= 40)
+        if (strength >= 0.40)
             return "Fair";
-        if (strength >= 20)
+        if (strength >= 0.20)
             return "Poor";
         return "Very Poor";
     }
@@ -84,19 +78,19 @@ StyledWidget {
                         Glyph {
                             Layout.alignment: Qt.AlignVCenter
                             text: {
-                                const strength = networkEntry.modelData.strength ?? 0;
-                                if (strength > 75)
+                                const strength = networkEntry.modelData.signalStrength ?? 0;
+                                if (strength > 0.75)
                                     return "wifi";
-                                if (strength > 50)
+                                if (strength > 0.50)
                                     return "wifi-high";
-                                if (strength > 25)
+                                if (strength > 0.25)
                                     return "wifi-low";
                                 return "wifi-zero";
                             }
                         }
 
                         StyledText {
-                            text: networkEntry.modelData.ssid
+                            text: networkEntry.modelData.name
                             font.pixelSize: Sizes.font.normal
                             elide: Text.ElideRight
                             Layout.fillWidth: true
@@ -112,12 +106,24 @@ StyledWidget {
 
                 // On-click content - What do we show
                 Rectangle {
+                    id: networkOptionsCard
                     visible: networkEntry.expanded
                     Layout.fillWidth: true
                     implicitHeight: placeholderContent.implicitHeight + 16
                     color: "#000000"
                     border.color: "#FFFFFF"
                     border.width: 1
+
+                    property bool showError: false
+                    property string errorText: ""
+
+                    Connections {
+                        target: networkEntry.modelData
+                        function onConnectionError(reason) {
+                            networkOptionsCard.showError = true;
+                            networkOptionsCard.errorText = reason.toString();
+                        }
+                    }
 
                     ColumnLayout {
                         id: placeholderContent
@@ -131,16 +137,42 @@ StyledWidget {
                         }
 
                         StyledButton {
+                            id: connectButton
+                            visible: !networkEntry.modelData.connected
                             rootContentItem: RowLayout {
                                 Glyph {
                                     iconSize: 24
                                     text: "plug"
                                 }
 
-                                Text {
-
+                                StyledText {
+                                    text: "Connect"
                                 }
                             }
+
+                            onClicked: networkEntry.modelData.connect()
+                        }
+
+                        StyledButton {
+                            id: disconnectButton
+                            visible: networkEntry.modelData.connected
+                            rootContentItem: RowLayout {
+                                Glyph {
+                                    iconSize: 24
+                                    text: "plug-x"
+                                }
+
+                                StyledText {
+                                    text: "Disconnect"
+                                }
+                            }
+
+                            onClicked: networkEntry.modelData.disconnect()
+                        }
+
+                        StyledText {
+                            visible: networkOptionsCard.showError
+                            text: networkOptionsCard.errorText
                         }
                     }
                 }
@@ -165,23 +197,23 @@ StyledWidget {
         }
 
         StyledPopupValueRow {
-            icon: root.ethernet ? "ethernet-port" : "wifi"
+            icon: Network.ethernet ? "ethernet-port" : "wifi"
             label: "Connection Type:"
-            value: root.ethernet ? "Ethernet" : "Wi-Fi"
+            value: Network.ethernet ? "Ethernet" : "Wi-Fi"
         }
 
         StyledPopupValueRow {
-            visible: root.networkName
+            visible: Network.networkName
             icon: "title"
             label: "Connection Name:"
-            value: root.networkName
+            value: Network.networkName
         }
 
         StyledPopupValueRow {
-            visible: !root.ethernet && Network.active && root.wifiStatus === "connected"
+            visible: !Network.ethernet && Network.active && Network.wifiStatus === "connected"
             icon: "signal"
             label: "Signal Strength:"
-            value: root.networkStrength + "% (" + root.formatStrengthLabel(root.networkStrength) + ")"
+            value: Network.networkStrength + "% (" + root.formatStrengthLabel(Network.networkStrength) + ")"
         }
 
         StyledPopupValueRow {
@@ -192,21 +224,21 @@ StyledWidget {
         }
 
         StyledPopupValueRow {
-            visible: root.wifiStatus === "connected"
+            visible: Network.wifiStatus === "connected"
             icon: "circle-check"
             label: "Status:"
             value: "Connected"
         }
 
         StyledPopupValueRow {
-            visible: root.wifiStatus === "disconnected"
+            visible: Network.wifiStatus === "disconnected"
             icon: "circle-minus"
             label: "Status:"
             value: "Disconnected"
         }
 
         StyledPopupValueRow {
-            visible: root.wifiStatus === "limited"
+            visible: Network.wifiStatus === "limited"
             icon: "triangle-exclamation-point"
             label: "Status:"
             value: "Limited Connectivity"
