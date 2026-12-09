@@ -53,11 +53,54 @@ StyledWidget {
 
     clickContent: ColumnLayout {
         spacing: 6
-        implicitWidth: 540
+        implicitWidth: 300
+        width: 300
 
-        StyledPopupHeaderRow {
-            icon: "network"
-            label: "Wi-Fi Networks"
+        RowLayout {
+            id: wifiClickPopupHeader
+            Layout.fillWidth: true
+            spacing: 5
+
+            Glyph {
+                Layout.alignment: Qt.AlignVCenter
+                text: "wifi"
+                iconSize: Sizes.font.larger
+            }
+
+            StyledText {
+                text: "Wi-Fi"
+                font.weight: Font.Bold
+                font.pixelSize: Sizes.font.huge
+                Layout.alignment: Qt.AlignVCenter
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
+
+            StyledSwitch {
+                id: wifiSwitch
+                Layout.alignment: Qt.AlignVCenter
+                Layout.minimumWidth: 48
+                Layout.preferredWidth: 48
+                Layout.maximumWidth: 48
+                padding: 0
+                implicitHeight: 24
+                checked: Network.wifiEnabled
+                onClicked: Network.enableWifi(wifiSwitch.checked)
+            }
+
+            StyledButton {
+                id: wifiRefresh
+                Layout.alignment: Qt.AlignVCenter
+                Layout.fillWidth: false
+                rootContentItem: Glyph {
+                    anchors.fill: parent
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: "refresh-cw"
+                }
+            }
         }
 
         Repeater {
@@ -80,12 +123,12 @@ StyledWidget {
                             text: {
                                 const strength = networkEntry.modelData.signalStrength ?? 0;
                                 if (strength > 0.75)
-                                    return "wifi";
+                                    return "signal-high";
                                 if (strength > 0.50)
-                                    return "wifi-high";
+                                    return "signal-medium";
                                 if (strength > 0.25)
-                                    return "wifi-low";
-                                return "wifi-zero";
+                                    return "signal-low";
+                                return "signal-zero";
                             }
                         }
 
