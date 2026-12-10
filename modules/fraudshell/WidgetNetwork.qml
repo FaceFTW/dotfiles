@@ -3,9 +3,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Quickshell
+import Quickshell.Wayland
 import qs
 import qs.components
 import qs.services
+import Quickshell.Networking as QuickshellNetworking
 
 StyledWidget {
     id: root
@@ -164,8 +167,67 @@ StyledWidget {
                 id: networkEntry
                 required property var modelData
                 property bool expanded: false
+                property bool passwordPromptVisible: false
+                property bool passwordSubmitted: false
+                property string connectionError: ""
                 Layout.fillWidth: true
                 spacing: 4
+
+                function connectNetwork() {
+                    passwordPromptVisible = false;
+                    passwordSubmitted = false;
+                    connectionError = "";
+                    if (!modelData.known && supportsPsk()) {
+                        connectionError = "Password required";
+                        passwordPromptVisible = true;
+                        return;
+                    }
+                    modelData.connect();
+                }
+
+                function submitPassword(password) {
+                    if (!password)
+                        return;
+                    passwordSubmitted = true;
+                    connectionError = "";
+                    modelData.connectWithPsk(password);
+                }
+
+                function dismissPasswordPrompt() {
+                    passwordPromptVisible = false;
+                    if (connectionError !== "Incorrect password")
+                        connectionError = "";
+                }
+
+                function supportsPsk() {
+                    return modelData.security === QuickshellNetworking.WifiSecurityType.WpaPsk
+                        || modelData.security === QuickshellNetworking.WifiSecurityType.Wpa2Psk
+                        || modelData.security === QuickshellNetworking.WifiSecurityType.Sae;
+                }
+
+                Connections {
+                    target: networkEntry.modelData
+
+                    function onConnectionFailed(reason) {
+                        if (reason !== QuickshellNetworking.ConnectionFailReason.NoSecrets)
+                            return;
+                        networkEntry.expanded = true;
+                        if (!networkEntry.supportsPsk()) {
+                            networkEntry.connectionError = "Password entry is not supported for this network";
+                            return;
+                        }
+                        networkEntry.passwordPromptVisible = true;
+                        networkEntry.connectionError = networkEntry.passwordSubmitted ? "Incorrect password" : "Password required";
+                        networkEntry.passwordSubmitted = false;
+                    }
+
+                    function onConnectedChanged() {
+                        if (!networkEntry.modelData.connected)
+                            return;
+                        networkEntry.passwordPromptVisible = false;
+                        networkEntry.connectionError = "";
+                    }
+                }
 
                 StyledButton {
                     onClicked: networkEntry.expanded = !networkEntry.expanded
@@ -211,9 +273,6 @@ StyledWidget {
                     border.color: "#FFFFFF"
                     border.width: 1
 
-                    property bool showError: false
-
-
                     ColumnLayout {
                         id: placeholderContent
                         anchors.fill: parent
@@ -227,7 +286,7 @@ StyledWidget {
 
                         StyledButton {
                             id: connectButton
-                            visible: !networkEntry.modelData.connected
+                            visible: !networkEntry.modelData.connected && !networkEntry.passwordPromptVisible
                             rootContentItem: RowLayout {
                                 Glyph {
                                     iconSize: 24
@@ -239,7 +298,7 @@ StyledWidget {
                                 }
                             }
 
-                            onClicked: networkEntry.modelData.connect()
+                            onClicked: networkEntry.connectNetwork()
                         }
 
                         StyledButton {
@@ -260,8 +319,74 @@ StyledWidget {
                         }
 
                         StyledText {
-                            visible: networkOptionsCard.showError
-                            text: ""
+                            visible: !networkEntry.passwordPromptVisible && networkEntry.connectionError.length > 0
+                            text: networkEntry.connectionError
+                        }
+                    }
+                }
+
+                LazyLoader {
+                    active: networkEntry.passwordPromptVisible
+
+                    component: PanelWindow {
+                        id: passwordWindow
+                        screen: networkEntry.QsWindow?.screen
+                        color: "transparent"
+
+                        anchors {
+                            top: true
+                            left: true
+                            right: true
+                            bottom: true
+                        }
+
+                        implicitWidth: screen.width
+                        implicitHeight: screen.height
+                        exclusionMode: ExclusionMode.Ignore
+                        exclusiveZone: 0
+                        WlrLayershell.namespace: "quickshell:network-password"
+                        WlrLayershell.layer: WlrLayer.Overlay
+                        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+
+                        Dialog {
+                            id: passwordDialog
+                            parent: Overlay.overlay
+                            x: Math.max(0, (parent.width - width) / 2)
+                            y: Math.max(0, (parent.height - height) / 2)
+                            modal: true
+                            focus: true
+                            title: "Connect to " + networkEntry.modelData.name
+                            standardButtons: Dialog.Ok | Dialog.Cancel
+
+                            ColumnLayout {
+                                TextField {
+                                    id: passwordField
+                                    implicitWidth: 260
+                                    placeholderText: "Password"
+                                    echoMode: TextInput.Password
+                                    onAccepted: passwordDialog.accept()
+                                }
+
+                                StyledText {
+                                    visible: networkEntry.connectionError.length > 0
+                                    text: networkEntry.connectionError
+                                }
+                            }
+
+                            Component.onCompleted: open()
+                            onOpened: passwordField.forceActiveFocus()
+                            onAccepted: {
+                                const password = passwordField.text;
+                                if (!password) {
+                                    Qt.callLater(() => passwordDialog.open());
+                                    return;
+                                }
+                                Qt.callLater(() => {
+                                    networkEntry.passwordPromptVisible = false;
+                                    networkEntry.submitPassword(password);
+                                });
+                            }
+                            onRejected: networkEntry.dismissPasswordPrompt()
                         }
                     }
                 }
