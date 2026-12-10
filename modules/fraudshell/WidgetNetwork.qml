@@ -56,6 +56,14 @@ StyledWidget {
         implicitWidth: 300
         width: 300
 
+        Connections {
+            target: Network
+            function onFriendlyWifiNetworksChanged() {
+                if (wifiRefresh.rescanInProgress)
+                    scanResultsDebounce.restart();
+            }
+        }
+
         RowLayout {
             id: wifiClickPopupHeader
             Layout.fillWidth: true
@@ -94,11 +102,57 @@ StyledWidget {
                 id: wifiRefresh
                 Layout.alignment: Qt.AlignVCenter
                 Layout.fillWidth: false
+                property bool rescanInProgress: false
+
+                function finishRescan() {
+                    if (!rescanInProgress)
+                        return;
+                    rescanInProgress = false;
+                    scanResultsDebounce.stop();
+                    scanTimeout.stop();
+                    refreshGlyph.rotation = 0;
+                    console.log("Wi-Fi scan finished");
+                }
+
+                // The networking API has no one-shot scan-completed signal.
+                Timer {
+                    id: scanResultsDebounce
+                    interval: 1000
+                    onTriggered: wifiRefresh.finishRescan()
+                }
+
+                Timer {
+                    id: scanTimeout
+                    interval: 20000
+                    onTriggered: wifiRefresh.finishRescan()
+                }
+
                 rootContentItem: Glyph {
+                    id: refreshGlyph
                     anchors.fill: parent
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: "refresh-cw"
+
+                    RotationAnimation {
+                        target: refreshGlyph
+                        property: "rotation"
+                        from: 0
+                        to: 360
+                        duration: 1000
+                        loops: Animation.Infinite
+                        running: wifiRefresh.rescanInProgress
+                        onStopped: refreshGlyph.rotation = 0
+                    }
+                }
+
+                onClicked: {
+                    if (rescanInProgress)
+                        return;
+                    rescanInProgress = true;
+                    scanTimeout.restart();
+                    console.log("Wi-Fi scan started");
+                    Network.rescanWifi();
                 }
             }
         }
@@ -141,7 +195,7 @@ StyledWidget {
 
                         Glyph {
                             Layout.alignment: Qt.AlignVCenter
-                            visible: networkEntry.modelData.active
+                            visible: networkEntry.modelData.connected
                             text: "check"
                         }
                     }
@@ -158,15 +212,7 @@ StyledWidget {
                     border.width: 1
 
                     property bool showError: false
-                    property string errorText: ""
 
-                    Connections {
-                        target: networkEntry.modelData
-                        function onConnectionError(reason) {
-                            networkOptionsCard.showError = true;
-                            networkOptionsCard.errorText = reason.toString();
-                        }
-                    }
 
                     ColumnLayout {
                         id: placeholderContent
@@ -215,7 +261,7 @@ StyledWidget {
 
                         StyledText {
                             visible: networkOptionsCard.showError
-                            text: networkOptionsCard.errorText
+                            text: ""
                         }
                     }
                 }
